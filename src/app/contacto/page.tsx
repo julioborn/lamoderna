@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/motion/Reveal";
 import { negocio } from "@/data/negocio";
 
 export const metadata: Metadata = {
@@ -9,25 +10,25 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   return (
     <>
-      <section className="bg-ink text-paper">
+      <section className="bg-grain bg-ink text-paper-high">
         <div className="mx-auto max-w-6xl px-5 py-14 text-center">
-          <p className="font-tag text-xs uppercase tracking-widest text-gold">
+          <p className="font-tag text-xs uppercase tracking-widest text-mustard">
             Contacto
           </p>
-          <h1 className="mt-2 font-display text-4xl text-yellow sm:text-5xl">
+          <h1 className="font-display mt-3 text-4xl text-paper-high sm:text-5xl">
             Te esperamos
           </h1>
         </div>
-        <div className="bg-tiles-sm h-2 w-full" />
+        <div className="rule-double-light" />
       </section>
 
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2">
-        <div className="space-y-8">
+        <Reveal className="space-y-8">
           <div>
-            <p className="font-tag text-xs uppercase tracking-widest text-crust">
+            <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
               Dirección
             </p>
-            <p className="mt-2 font-display text-xl text-ink">
+            <p className="font-accent mt-2 text-xl text-ink">
               {negocio.direccion}
             </p>
             {negocio.mapsUrl ? (
@@ -35,7 +36,7 @@ export default function ContactoPage() {
                 href={negocio.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block font-body text-sm font-bold uppercase tracking-wide text-crust underline underline-offset-4"
+                className="mt-3 inline-block font-tag text-xs uppercase tracking-wide text-oxblood underline underline-offset-4"
               >
                 Cómo llegar →
               </a>
@@ -43,7 +44,7 @@ export default function ContactoPage() {
           </div>
 
           <div>
-            <p className="font-tag text-xs uppercase tracking-widest text-crust">
+            <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
               Horarios
             </p>
             <ul className="mt-2 divide-y divide-ink/10 font-body">
@@ -59,7 +60,7 @@ export default function ContactoPage() {
           </div>
 
           <div>
-            <p className="font-tag text-xs uppercase tracking-widest text-crust">
+            <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
               Hablanos
             </p>
             <p className="mt-2 font-body text-ink-soft">{negocio.telefono}</p>
@@ -69,7 +70,7 @@ export default function ContactoPage() {
                   href={negocio.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-yellow px-5 py-2.5 font-body text-sm font-bold uppercase tracking-wide text-ink transition-transform hover:scale-105"
+                  className="ticket-shadow-sm rounded-sm border-2 border-ink bg-mustard px-5 py-2.5 font-tag text-xs uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   WhatsApp
                 </a>
@@ -79,7 +80,7 @@ export default function ContactoPage() {
                   href={negocio.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border-2 border-ink px-5 py-2.5 font-body text-sm font-bold uppercase tracking-wide text-ink transition-colors hover:bg-ink hover:text-paper"
+                  className="ticket-shadow-sm rounded-sm border-2 border-ink bg-paper-high px-5 py-2.5 font-tag text-xs uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   Instagram
                 </a>
@@ -89,23 +90,25 @@ export default function ContactoPage() {
                   href={negocio.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border-2 border-ink px-5 py-2.5 font-body text-sm font-bold uppercase tracking-wide text-ink transition-colors hover:bg-ink hover:text-paper"
+                  className="ticket-shadow-sm rounded-sm border-2 border-ink bg-paper-high px-5 py-2.5 font-tag text-xs uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   Facebook
                 </a>
               ) : null}
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="relative flex min-h-64 items-center justify-center rounded-2xl bg-gradient-to-br from-yellow-light via-yellow to-gold">
-          <span className="text-6xl" aria-hidden>
-            📍
-          </span>
-          <span className="font-tag absolute bottom-3 right-3 rounded bg-ink/80 px-2 py-1 text-[10px] uppercase tracking-wide text-paper/80">
-            Mapa próximamente
-          </span>
-        </div>
+        <Reveal delay={0.1}>
+          <div className="relative mx-auto flex aspect-[4/3] max-w-md -rotate-1 items-center justify-center border-[10px] border-paper-high bg-paper-deep ticket-shadow">
+            <span className="text-6xl" aria-hidden>
+              📍
+            </span>
+            <span className="font-tag absolute bottom-3 right-3 rounded-sm border border-ink/30 bg-paper-high px-2 py-1 text-[10px] uppercase tracking-wide text-ink-soft">
+              Mapa próximamente
+            </span>
+          </div>
+        </Reveal>
       </div>
     </>
   );

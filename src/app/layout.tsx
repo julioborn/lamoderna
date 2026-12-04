@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { Baloo_2, Nunito, Space_Mono } from "next/font/google";
+import { Abril_Fatface, Playfair_Display, Vollkorn, Courier_Prime } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const baloo = Baloo_2({
-  variable: "--font-baloo",
+const abril = Abril_Fatface({
+  variable: "--font-abril",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: "400",
 });
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  style: ["italic", "normal"],
+  weight: ["500", "600"],
+});
+
+const vollkorn = Vollkorn({
+  variable: "--font-vollkorn",
   subsets: ["latin"],
 });
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
+const courierPrime = Courier_Prime({
+  variable: "--font-courier",
   subsets: ["latin"],
   weight: ["400", "700"],
 });
@@ -31,9 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${baloo.variable} ${nunito.variable} ${spaceMono.variable} h-full`}
+      className={`${abril.variable} ${playfair.variable} ${vollkorn.variable} ${courierPrime.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col font-body antialiased">
+      <body className="flex min-h-full flex-col bg-paper font-body text-ink antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

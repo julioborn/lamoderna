@@ -1,29 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --color-ink: #111110;
-  --color-ink-soft: #2a2622;
-  --color-paper: #fffcf2;
-  --color-paper-dim: #f5efdc;
+  --color-ink: #2b1b12;
+  --color-ink-soft: #4a3625;
+  --color-paper: #f4e8d0;
+  --color-paper-deep: #e8d6ad;
+  --color-paper-high: #fbf3e2;
+  --color-mustard: #c8962a;
+  --color-mustard-deep: #a8781d;
   --color-yellow: #ffd600;
-  --color-gold: #ffb800;
-  --color-yellow-light: #ffeb3b;
-  --color-crust: #7a3b12;
+  --color-oxblood: #7a2e1d;
+  --color-oxblood-deep: #5e2015;
 }
 
 @theme inline {
   --color-ink: var(--color-ink);
   --color-ink-soft: var(--color-ink-soft);
   --color-paper: var(--color-paper);
-  --color-paper-dim: var(--color-paper-dim);
+  --color-paper-deep: var(--color-paper-deep);
+  --color-paper-high: var(--color-paper-high);
+  --color-mustard: var(--color-mustard);
+  --color-mustard-deep: var(--color-mustard-deep);
   --color-yellow: var(--color-yellow);
-  --color-gold: var(--color-gold);
-  --color-yellow-light: var(--color-yellow-light);
-  --color-crust: var(--color-crust);
+  --color-oxblood: var(--color-oxblood);
+  --color-oxblood-deep: var(--color-oxblood-deep);
 
-  --font-display: var(--font-baloo);
-  --font-body: var(--font-nunito);
-  --font-tag: var(--font-space-mono);
+  --font-display: var(--font-abril);
+  --font-accent: var(--font-playfair);
+  --font-body: var(--font-vollkorn);
+  --font-tag: var(--font-courier);
 }
 
 body {
@@ -31,19 +36,67 @@ body {
   color: var(--color-ink);
 }
 
-/* Guarda de baldosas blanco/negro, como el piso de mostrador de una panadería de barrio */
-.bg-tiles {
-  background-color: var(--color-ink);
-  background-image: conic-gradient(
-    var(--color-paper) 90deg,
-    transparent 90deg 180deg,
-    var(--color-paper) 180deg 270deg,
-    transparent 270deg
-  );
-  background-size: 28px 28px;
+/* Textura de papel envejecido, aplicada como capa fija detrás del contenido */
+.bg-grain {
+  position: relative;
 }
 
-.bg-tiles-sm {
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* Doble filete, como en el papel de embalaje de una panadería de antes */
+.rule-double {
+  border-top: 3px double var(--color-ink);
+}
+
+.rule-double-light {
+  border-top: 3px double color-mix(in srgb, var(--color-paper-high) 70%, transparent);
+}
+
+/* Sombra "de ticket impreso": bloque sólido desplazado, sin degradé */
+.ticket-shadow {
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.ticket-shadow-sm {
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+/* Para usar sobre fondos oscuros, donde la sombra color tinta no se vería */
+.ticket-shadow-invert {
+  box-shadow: 3px 3px 0 var(--color-paper-high);
+}
+
+/* Sello circular tipo estampilla de panadería vieja */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+  position: relative;
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed currentColor;
+  border-radius: 9999px;
+  opacity: 0.6;
+}
+
+/* Guarda de baldosas, versión apagada color papel/mostaza (no blanco/negro) */
+.bg-tiles-vintage {
   background-color: var(--color-ink);
   background-image: conic-gradient(
     var(--color-paper) 90deg,
@@ -52,43 +105,13 @@ body {
     transparent 270deg
   );
   background-size: 16px 16px;
-}
-
-@keyframes shine-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-12deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(220%) skewX(-12deg);
-    opacity: 0;
-  }
-}
-
-.shine-sweep::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.35) 48%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(255, 255, 255, 0.35) 52%,
-    transparent 70%
-  );
-  animation: shine-sweep 2.6s ease-in-out 0.3s 1;
-  pointer-events: none;
+  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shine-sweep::after {
-    animation: none;
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

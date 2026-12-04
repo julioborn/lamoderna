@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
+import Reveal from "@/components/motion/Reveal";
 import { categorias } from "@/data/productos";
 
 export const metadata: Metadata = {
@@ -11,15 +12,15 @@ export const metadata: Metadata = {
 export default function CatalogoPage() {
   return (
     <>
-      <section className="bg-ink text-paper">
+      <section className="bg-grain bg-ink text-paper-high">
         <div className="mx-auto max-w-6xl px-5 py-14 text-center">
-          <p className="font-tag text-xs uppercase tracking-widest text-gold">
+          <p className="font-tag text-xs uppercase tracking-widest text-mustard">
             Catálogo
           </p>
-          <h1 className="mt-2 font-display text-4xl text-yellow sm:text-5xl">
+          <h1 className="font-display mt-3 text-4xl text-paper-high sm:text-5xl">
             Todo lo que horneamos
           </h1>
-          <p className="mx-auto mt-3 max-w-xl font-body text-paper/70">
+          <p className="mx-auto mt-3 max-w-xl font-accent italic text-paper-high/70">
             Elegí una categoría o recorré todo el mostrador.
           </p>
 
@@ -28,45 +29,45 @@ export default function CatalogoPage() {
               <a
                 key={cat.slug}
                 href={`#${cat.slug}`}
-                className="rounded-full border border-paper/20 px-4 py-2 font-body text-sm font-semibold text-paper/80 transition-colors hover:border-yellow hover:text-yellow"
+                className="rounded-sm border border-paper-high/25 px-4 py-2 font-tag text-xs uppercase tracking-wide text-paper-high/80 transition-colors hover:border-mustard hover:text-mustard"
               >
                 {cat.icono} {cat.nombre}
               </a>
             ))}
           </nav>
         </div>
-        <div className="bg-tiles-sm h-2 w-full" />
+        <div className="rule-double-light" />
       </section>
 
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-14">
         {categorias.map((cat) => (
           <section key={cat.slug} id={cat.slug} className="scroll-mt-20">
-            <h2 className="font-display text-2xl text-ink sm:text-3xl">
-              <span aria-hidden>{cat.icono}</span> {cat.nombre}
-            </h2>
+            <Reveal>
+              <h2 className="font-display text-2xl text-ink sm:text-3xl">
+                <span aria-hidden>{cat.icono}</span> {cat.nombre}
+              </h2>
+            </Reveal>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {cat.productos.map((producto) => (
-                <ProductCard
-                  key={producto.nombre}
-                  producto={producto}
-                  icono={cat.icono}
-                />
+              {cat.productos.map((producto, i) => (
+                <Reveal key={producto.nombre} delay={i * 0.06}>
+                  <ProductCard producto={producto} icono={cat.icono} />
+                </Reveal>
               ))}
             </div>
           </section>
         ))}
 
-        <div className="rounded-2xl bg-paper-dim px-6 py-8 text-center">
-          <p className="font-body text-ink-soft/80">
+        <Reveal className="rounded-sm border-2 border-dashed border-ink/30 bg-paper-deep px-6 py-8 text-center">
+          <p className="font-accent italic text-ink-soft">
             ¿Buscás algo para un pedido especial o un evento?
           </p>
           <Link
             href="/contacto"
-            className="mt-3 inline-block rounded-full bg-yellow px-6 py-3 font-body text-sm font-bold uppercase tracking-wide text-ink transition-transform hover:scale-105"
+            className="ticket-shadow-sm mt-4 inline-block rounded-sm border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             Consultanos
           </Link>
-        </div>
+        </Reveal>
       </div>
     </>
   );
