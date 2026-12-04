@@ -1,15 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 import ProductCard from "@/components/ProductCard";
-import HangingSign from "@/components/motion/HangingSign";
 import Reveal from "@/components/motion/Reveal";
 import { negocio } from "@/data/negocio";
 import { categorias } from "@/data/productos";
-import Image from "next/image";
 
-const destacados = categorias.map((cat) => ({
-  categoria: cat,
-  producto: cat.productos[0],
-}));
+// Prioriza productos con foto real; completa con el primero de cada
+// categoría que todavía no tenga una.
+const conFoto = categorias.flatMap((categoria) =>
+  categoria.productos
+    .filter((producto) => producto.imagen)
+    .map((producto) => ({ categoria, producto }))
+);
+const sinFoto = categorias
+  .map((categoria) => ({ categoria, producto: categoria.productos[0] }))
+  .filter(({ producto }) => !producto.imagen);
+const destacados = [...conFoto, ...sinFoto].slice(0, 4);
 
 export default function Home() {
   return (
@@ -17,7 +23,7 @@ export default function Home() {
       {/* Hero */}
       <section className="bg-grain relative overflow-hidden bg-paper">
         <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-20 text-center sm:py-24">
-          <HangingSign>
+          <Reveal>
             <Image
               src="/logo-lamoderna.png"
               alt="La Moderna SRL"
@@ -26,9 +32,9 @@ export default function Home() {
               priority
               className="w-60 sm:w-72"
             />
-          </HangingSign>
+          </Reveal>
 
-          <div className="stamp mt-2 h-24 w-24 rotate-[-5deg] flex-col font-tag text-[9px] uppercase leading-tight tracking-wider text-oxblood">
+          <div className="stamp mt-2 h-24 w-24 rotate-[-5deg] flex-col font-tag text-[10px] uppercase leading-tight tracking-wide text-oxblood">
             <span>Desde</span>
             <span className="font-bold">siempre</span>
             <span className="my-0.5 text-oxblood/60">✦</span>
@@ -46,13 +52,13 @@ export default function Home() {
           <div className="mt-2 flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/catalogo"
-              className="ticket-shadow-sm rounded-sm border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+              className="ticket-shadow-sm rounded-xl border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
             >
               Ver catálogo
             </Link>
             <Link
               href="/contacto"
-              className="ticket-shadow-sm rounded-sm border-2 border-ink bg-paper-high px-6 py-3 font-tag text-xs uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+              className="ticket-shadow-sm rounded-xl border-2 border-ink bg-paper-high px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
             >
               Cómo llegar
             </Link>
@@ -65,7 +71,7 @@ export default function Home() {
       {/* Historia */}
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 sm:items-center sm:py-24">
         <Reveal>
-          <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
+          <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
             Nuestra historia
           </p>
           <h2 className="font-display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
@@ -75,40 +81,40 @@ export default function Home() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative mx-auto flex aspect-[4/3] max-w-md rotate-1 items-center justify-center border-[10px] border-paper-high bg-paper-deep ticket-shadow">
+          <div className="relative mx-auto flex aspect-[4/3] max-w-md rotate-1 items-center justify-center overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
             <span className="text-6xl" aria-hidden>
               🌾
             </span>
-            <span className="font-tag absolute bottom-3 right-3 rounded-sm border border-ink/30 bg-paper-high px-2 py-1 text-[10px] uppercase tracking-wide text-ink-soft">
+            <span className="font-tag absolute bottom-3 right-3 rounded-lg border border-ink/30 bg-paper-high px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
               Foto de la panadería próximamente
             </span>
           </div>
         </Reveal>
       </section>
 
-      {/* Destacados */}
+      {/* Nuestros productos */}
       <section className="bg-paper-deep py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
-                Lo más pedido
+              <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
+                De nuestro mostrador
               </p>
               <h2 className="font-display mt-3 text-3xl text-ink sm:text-4xl">
-                Destacados de la semana
+                Nuestros productos
               </h2>
             </div>
             <Link
               href="/catalogo"
-              className="hidden shrink-0 font-tag text-xs uppercase tracking-wide text-oxblood underline underline-offset-4 sm:block"
+              className="hidden shrink-0 font-tag text-xs font-semibold uppercase tracking-wide text-oxblood underline underline-offset-4 sm:block"
             >
               Ver todo →
             </Link>
           </Reveal>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {destacados.map(({ categoria, producto }, i) => (
-              <Reveal key={categoria.slug} delay={i * 0.08}>
+              <Reveal key={producto.nombre} delay={i * 0.08} className="h-full">
                 <ProductCard producto={producto} icono={categoria.icono} />
               </Reveal>
             ))}
@@ -130,7 +136,7 @@ export default function Home() {
           </div>
           <Link
             href="/contacto"
-            className="ticket-shadow-invert shrink-0 rounded-sm border-2 border-mustard bg-mustard px-6 py-3 font-tag text-xs uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="ticket-shadow-invert shrink-0 rounded-xl border-2 border-mustard bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             Horarios y ubicación
           </Link>

@@ -25,10 +25,10 @@
   --color-oxblood: var(--color-oxblood);
   --color-oxblood-deep: var(--color-oxblood-deep);
 
-  --font-display: var(--font-abril);
-  --font-accent: var(--font-playfair);
-  --font-body: var(--font-vollkorn);
-  --font-tag: var(--font-courier);
+  --font-display: var(--font-fraunces);
+  --font-accent: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-tag: var(--font-inter);
 }
 
 body {

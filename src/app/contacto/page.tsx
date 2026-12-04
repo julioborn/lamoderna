@@ -12,7 +12,7 @@ export default function ContactoPage() {
     <>
       <section className="bg-grain bg-ink text-paper-high">
         <div className="mx-auto max-w-6xl px-5 py-14 text-center">
-          <p className="font-tag text-xs uppercase tracking-widest text-mustard">
+          <p className="font-tag text-xs font-semibold uppercase tracking-widest text-mustard">
             Contacto
           </p>
           <h1 className="font-display mt-3 text-4xl text-paper-high sm:text-5xl">
@@ -25,7 +25,7 @@ export default function ContactoPage() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2">
         <Reveal className="space-y-8">
           <div>
-            <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
+            <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
               Dirección
             </p>
             <p className="font-accent mt-2 text-xl text-ink">
@@ -36,7 +36,7 @@ export default function ContactoPage() {
                 href={negocio.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block font-tag text-xs uppercase tracking-wide text-oxblood underline underline-offset-4"
+                className="mt-3 inline-block font-tag text-xs font-semibold uppercase tracking-wide text-oxblood underline underline-offset-4"
               >
                 Cómo llegar →
               </a>
@@ -44,7 +44,7 @@ export default function ContactoPage() {
           </div>
 
           <div>
-            <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
+            <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
               Horarios
             </p>
             <ul className="mt-2 divide-y divide-ink/10 font-body">
@@ -60,7 +60,7 @@ export default function ContactoPage() {
           </div>
 
           <div>
-            <p className="font-tag text-xs uppercase tracking-widest text-oxblood">
+            <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
               Hablanos
             </p>
             <p className="mt-2 font-body text-ink-soft">{negocio.telefono}</p>
@@ -70,7 +70,7 @@ export default function ContactoPage() {
                   href={negocio.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ticket-shadow-sm rounded-sm border-2 border-ink bg-mustard px-5 py-2.5 font-tag text-xs uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  className="ticket-shadow-sm rounded-xl border-2 border-ink bg-mustard px-5 py-2.5 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   WhatsApp
                 </a>
@@ -80,7 +80,7 @@ export default function ContactoPage() {
                   href={negocio.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ticket-shadow-sm rounded-sm border-2 border-ink bg-paper-high px-5 py-2.5 font-tag text-xs uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  className="ticket-shadow-sm rounded-xl border-2 border-ink bg-paper-high px-5 py-2.5 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   Instagram
                 </a>
@@ -90,7 +90,7 @@ export default function ContactoPage() {
                   href={negocio.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ticket-shadow-sm rounded-sm border-2 border-ink bg-paper-high px-5 py-2.5 font-tag text-xs uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  className="ticket-shadow-sm rounded-xl border-2 border-ink bg-paper-high px-5 py-2.5 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   Facebook
                 </a>
@@ -100,11 +100,11 @@ export default function ContactoPage() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative mx-auto flex aspect-[4/3] max-w-md -rotate-1 items-center justify-center border-[10px] border-paper-high bg-paper-deep ticket-shadow">
+          <div className="relative mx-auto flex aspect-[4/3] max-w-md -rotate-1 items-center justify-center overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
             <span className="text-6xl" aria-hidden>
               📍
             </span>
-            <span className="font-tag absolute bottom-3 right-3 rounded-sm border border-ink/30 bg-paper-high px-2 py-1 text-[10px] uppercase tracking-wide text-ink-soft">
+            <span className="font-tag absolute bottom-3 right-3 rounded-lg border border-ink/30 bg-paper-high px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
               Mapa próximamente
             </span>
           </div>

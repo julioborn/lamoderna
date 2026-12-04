@@ -9,13 +9,14 @@ export default function ProductCard({
   icono: string;
 }) {
   return (
-    <article className="ticket-shadow flex flex-col overflow-hidden rounded-sm border-2 border-ink bg-paper-high transition-transform duration-200 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5">
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b-2 border-dashed border-ink/50 bg-mustard">
+    <article className="ticket-shadow flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper-high transition-transform duration-200 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5">
+      <div className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden border-b-2 border-dashed border-ink/50 bg-mustard">
         {producto.imagen ? (
           <Image
             src={producto.imagen}
             alt={producto.nombre}
             fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
         ) : (
@@ -23,7 +24,7 @@ export default function ProductCard({
             <span className="text-5xl drop-shadow-sm" aria-hidden>
               {icono}
             </span>
-            <span className="font-tag absolute bottom-2 right-2 rounded-sm border border-ink/30 bg-paper-high/90 px-2 py-0.5 text-[10px] uppercase tracking-wide text-ink-soft">
+            <span className="font-tag absolute bottom-2 right-2 rounded-md border border-ink/30 bg-paper-high/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
               Foto próximamente
             </span>
           </>

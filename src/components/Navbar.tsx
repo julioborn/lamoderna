@@ -30,7 +30,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 font-tag text-xs uppercase tracking-[0.15em] sm:flex">
+        <nav className="hidden items-center gap-8 font-tag text-xs font-semibold uppercase tracking-[0.1em] sm:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -56,7 +56,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t-2 border-ink/15 px-5 py-3 font-tag text-xs uppercase tracking-[0.15em] sm:hidden">
+        <nav className="flex flex-col gap-1 border-t-2 border-ink/15 px-5 py-3 font-tag text-xs font-semibold uppercase tracking-[0.1em] sm:hidden">
           {links.map((link) => (
             <Link
               key={link.href}

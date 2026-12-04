@@ -12,7 +12,7 @@ export default function Footer() {
 
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[auto_1fr_1fr] sm:items-start">
         <div className="flex justify-center sm:justify-start">
-          <div className="stamp h-28 w-28 shrink-0 rotate-[-6deg] flex-col font-accent text-[10px] uppercase leading-tight tracking-wider text-paper-high/90">
+          <div className="stamp h-28 w-28 shrink-0 rotate-[-6deg] flex-col font-tag text-[10px] font-semibold uppercase leading-tight tracking-wide text-paper-high/90">
             <span>La Moderna</span>
             <span className="my-1 text-paper-high/60">✦</span>
             <span>Panadería</span>
@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
 
         <div className="font-tag text-sm">
-          <p className="text-xs uppercase tracking-widest text-mustard">
+          <p className="text-xs font-semibold uppercase tracking-widest text-mustard">
             Horarios
           </p>
           <ul className="mt-2 space-y-1 text-paper-high/80">
@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
 
         <div className="font-body text-sm">
-          <p className="font-tag text-xs uppercase tracking-widest text-mustard">
+          <p className="font-tag text-xs font-semibold uppercase tracking-widest text-mustard">
             Encontranos
           </p>
           <p className="mt-2 text-paper-high/80">{negocio.direccion}</p>

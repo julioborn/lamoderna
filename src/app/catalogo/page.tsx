@@ -14,7 +14,7 @@ export default function CatalogoPage() {
     <>
       <section className="bg-grain bg-ink text-paper-high">
         <div className="mx-auto max-w-6xl px-5 py-14 text-center">
-          <p className="font-tag text-xs uppercase tracking-widest text-mustard">
+          <p className="font-tag text-xs font-semibold uppercase tracking-widest text-mustard">
             Catálogo
           </p>
           <h1 className="font-display mt-3 text-4xl text-paper-high sm:text-5xl">
@@ -29,7 +29,7 @@ export default function CatalogoPage() {
               <a
                 key={cat.slug}
                 href={`#${cat.slug}`}
-                className="rounded-sm border border-paper-high/25 px-4 py-2 font-tag text-xs uppercase tracking-wide text-paper-high/80 transition-colors hover:border-mustard hover:text-mustard"
+                className="rounded-full border border-paper-high/25 px-4 py-2 font-tag text-xs font-semibold uppercase tracking-wide text-paper-high/80 transition-colors hover:border-mustard hover:text-mustard"
               >
                 {cat.icono} {cat.nombre}
               </a>
@@ -47,9 +47,9 @@ export default function CatalogoPage() {
                 <span aria-hidden>{cat.icono}</span> {cat.nombre}
               </h2>
             </Reveal>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {cat.productos.map((producto, i) => (
-                <Reveal key={producto.nombre} delay={i * 0.06}>
+                <Reveal key={producto.nombre} delay={i * 0.06} className="h-full">
                   <ProductCard producto={producto} icono={cat.icono} />
                 </Reveal>
               ))}
@@ -57,13 +57,13 @@ export default function CatalogoPage() {
           </section>
         ))}
 
-        <Reveal className="rounded-sm border-2 border-dashed border-ink/30 bg-paper-deep px-6 py-8 text-center">
+        <Reveal className="rounded-2xl border-2 border-dashed border-ink/30 bg-paper-deep px-6 py-8 text-center">
           <p className="font-accent italic text-ink-soft">
             ¿Buscás algo para un pedido especial o un evento?
           </p>
           <Link
             href="/contacto"
-            className="ticket-shadow-sm mt-4 inline-block rounded-sm border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="ticket-shadow-sm mt-4 inline-block rounded-xl border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             Consultanos
           </Link>
