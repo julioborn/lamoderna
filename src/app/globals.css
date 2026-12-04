@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-ink: #111110;
+  --color-ink-soft: #2a2622;
+  --color-paper: #fffcf2;
+  --color-paper-dim: #f5efdc;
+  --color-yellow: #ffd600;
+  --color-gold: #ffb800;
+  --color-yellow-light: #ffeb3b;
+  --color-crust: #7a3b12;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-yellow: var(--color-yellow);
+  --color-gold: var(--color-gold);
+  --color-yellow-light: var(--color-yellow-light);
+  --color-crust: var(--color-crust);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-baloo);
+  --font-body: var(--font-nunito);
+  --font-tag: var(--font-space-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Guarda de baldosas blanco/negro, como el piso de mostrador de una panadería de barrio */
+.bg-tiles {
+  background-color: var(--color-ink);
+  background-image: conic-gradient(
+    var(--color-paper) 90deg,
+    transparent 90deg 180deg,
+    var(--color-paper) 180deg 270deg,
+    transparent 270deg
+  );
+  background-size: 28px 28px;
+}
+
+.bg-tiles-sm {
+  background-color: var(--color-ink);
+  background-image: conic-gradient(
+    var(--color-paper) 90deg,
+    transparent 90deg 180deg,
+    var(--color-paper) 180deg 270deg,
+    transparent 270deg
+  );
+  background-size: 16px 16px;
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+.shine-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 48%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.35) 52%,
+    transparent 70%
+  );
+  animation: shine-sweep 2.6s ease-in-out 0.3s 1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-sweep::after {
+    animation: none;
+  }
 }
