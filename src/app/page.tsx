@@ -29,15 +29,7 @@ export default function Home() {
             />
           </Reveal>
 
-          <div className="stamp mt-2 h-24 w-24 rotate-[-5deg] flex-col font-tag uppercase leading-tight tracking-wide text-oxblood">
-            <span className="text-[9px]">Más de</span>
-            <span className="text-xl font-bold leading-none">50</span>
-            <span className="text-[9px]">años</span>
-            <span className="my-0.5 text-[9px] text-oxblood/60">✦</span>
-            <span className="text-[9px]">Artesanal</span>
-          </div>
-
-          <p className="font-body text-lg font-semibold text-ink">
+          <p className="mt-2 font-body text-lg font-semibold text-ink">
             {negocio.rubro}
           </p>
           <p className="font-tag text-sm font-semibold uppercase tracking-wide text-oxblood">
@@ -76,12 +68,12 @@ export default function Home() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative mx-auto aspect-[1685/933] max-w-lg rotate-1 overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
+          <div className="relative mx-auto aspect-square max-w-md rotate-1 overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
             <Image
-              src="/panaderia-interior.png"
-              alt="Mostrador de La Moderna"
+              src="/panaderia-fachada.png"
+              alt="Fachada de La Moderna"
               fill
-              sizes="(min-width: 640px) 32rem, 100vw"
+              sizes="(min-width: 640px) 28rem, 100vw"
               className="object-cover"
             />
           </div>
