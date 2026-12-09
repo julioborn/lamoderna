@@ -145,7 +145,7 @@ body {
 
 @media (max-width: 639px) {
   .hero-pan {
-    animation: hero-pan 32s ease-in-out infinite;
+    animation: hero-pan 18s ease-in-out infinite;
   }
 }
 
