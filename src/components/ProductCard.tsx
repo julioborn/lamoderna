@@ -9,8 +9,8 @@ export default function ProductCard({
   icono: string;
 }) {
   return (
-    <article className="ticket-shadow flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper-high transition-transform duration-200 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5">
-      <div className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden border-b-2 border-dashed border-ink/50 bg-mustard">
+    <article className="ticket-shadow group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white transition-all duration-200 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-ink)]">
+      <div className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden bg-white">
         {producto.imagen ? (
           <Image
             src={producto.imagen}
@@ -19,23 +19,23 @@ export default function ProductCard({
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className={
               producto.ajuste === "contain"
-                ? "object-contain p-5"
-                : "object-cover"
+                ? "object-contain p-6 transition-transform duration-300 ease-out group-hover:scale-105"
+                : "object-cover transition-transform duration-300 ease-out group-hover:scale-105"
             }
           />
         ) : (
-          <>
-            <span className="text-5xl drop-shadow-sm" aria-hidden>
+          <div className="flex flex-col items-center gap-2">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-paper-deep text-3xl">
               {icono}
             </span>
-            <span className="font-tag absolute bottom-2 right-2 rounded-md border border-ink/30 bg-paper-high/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
+            <span className="font-tag rounded-md bg-paper-deep px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
               Foto próximamente
             </span>
-          </>
+          </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1 p-4">
+      <div className="flex flex-1 flex-col gap-1 border-t-2 border-ink p-4">
         <h3 className="font-accent text-lg font-semibold leading-tight text-ink">
           {producto.nombre}
         </h3>

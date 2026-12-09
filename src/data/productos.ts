@@ -28,16 +28,6 @@ export const categorias: Categoria[] = [
         descripcion: "De corteza crocante, horneado varias veces al día.",
       },
       {
-        nombre: "Pan lactal con semillas",
-        descripcion: "Miga tierna con mix de semillas, ideal para sándwiches.",
-        imagen: "/panlactal.jpeg",
-      },
-      {
-        nombre: "Pan de papa con queso",
-        descripcion: "Pan de papa tierno, relleno de queso y horneado al momento.",
-        imagen: "/pandepapa.jpeg",
-      },
-      {
         nombre: "Pan de campo",
         descripcion: "Hogaza grande de miga densa, para toda la semana.",
       },
