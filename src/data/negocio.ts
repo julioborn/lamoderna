@@ -7,20 +7,21 @@ export const negocio = {
   antiguedad: "Empresa familiar con más de 50 años en el rubro",
   modalidadVenta: "Venta mayorista y minorista",
 
-  direccion: "4P67+8J Calchaquí, Santa Fe",
+  direccion: "Rivadavia 470, S3050 Calchaquí, Santa Fe",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=4P67%2B8J+Calchaqu%C3%AD%2C+Santa+Fe",
+    "https://www.google.com/maps/search/?api=1&query=Rivadavia%20470%2C%20S3050%20Calchaqu%C3%AD%2C%20Santa%20Fe",
 
-  telefono: "PENDIENTE: 11 2345 6789",
-  whatsappUrl: "", // PENDIENTE: https://wa.me/549XXXXXXXXXX
+  telefono: "+54 9 3483 40-0299",
+  whatsappUrl: "https://wa.me/5493483400299",
 
-  instagram: "", // PENDIENTE: https://instagram.com/lamoderna...
+  email: "lamodernacalchaqui@gmail.com",
+  instagram: "https://instagram.com/lamoderna.panificadora",
   facebook: "", // PENDIENTE
 
   horarios: [
-    { dia: "Lunes a viernes", horario: "PENDIENTE" },
-    { dia: "Sábados", horario: "PENDIENTE" },
-    { dia: "Domingos", horario: "PENDIENTE" },
+    { dia: "Lunes a viernes", horario: "04:15–08:15 y 07:15–12:15" },
+    { dia: "Sábados", horario: "04:30–08:00 y 07:15–12:15" },
+    { dia: "Domingos", horario: "Cerrado" },
   ],
 
   historia:

@@ -64,6 +64,14 @@ export default function ContactoPage() {
               Hablanos
             </p>
             <p className="mt-2 font-body text-ink-soft">{negocio.telefono}</p>
+            {negocio.email ? (
+              <a
+                href={`mailto:${negocio.email}`}
+                className="mt-1 block font-body text-ink-soft underline underline-offset-4"
+              >
+                {negocio.email}
+              </a>
+            ) : null}
             <div className="mt-3 flex flex-wrap gap-3">
               {negocio.whatsappUrl ? (
                 <a
