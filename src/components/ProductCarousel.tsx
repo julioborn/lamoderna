@@ -16,7 +16,7 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       aria-label={direction === "left" ? "Ver productos anteriores" : "Ver más productos"}
-      className="ticket-shadow-sm flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-paper-high text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+      className="ticket-shadow-sm hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/10 bg-white text-ink transition-all duration-200 hover:-translate-y-0.5 sm:flex"
     >
       <svg
         viewBox="0 0 24 24"

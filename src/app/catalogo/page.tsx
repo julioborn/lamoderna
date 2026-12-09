@@ -65,13 +65,13 @@ export default function CatalogoPage() {
           </section>
         ))}
 
-        <Reveal className="rounded-2xl border-2 border-dashed border-ink/30 bg-paper-deep px-6 py-8 text-center">
+        <Reveal className="rounded-2xl border border-dashed border-ink/25 bg-paper-deep px-6 py-8 text-center">
           <p className="font-accent italic text-ink-soft">
             ¿Buscás algo para un pedido especial o un evento?
           </p>
           <Link
             href="/contacto"
-            className="ticket-shadow-sm mt-4 inline-block rounded-xl border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="ticket-shadow-sm mt-4 inline-block rounded-full bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-all duration-200 hover:-translate-y-1"
           >
             Consultanos
           </Link>

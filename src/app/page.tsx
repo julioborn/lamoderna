@@ -32,13 +32,13 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <Link
                 href="/catalogo"
-                className="ticket-shadow-sm rounded-xl border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+                className="ticket-shadow-sm rounded-full bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-all duration-200 hover:-translate-y-1"
               >
                 Ver catálogo
               </Link>
               <Link
                 href="/contacto"
-                className="ticket-shadow-sm rounded-xl border-2 border-ink bg-paper-high px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+                className="rounded-full border border-ink/15 bg-paper-high px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-all duration-200 hover:-translate-y-1 hover:border-ink/25"
               >
                 Cómo llegar
               </Link>
@@ -112,7 +112,7 @@ export default function Home() {
           </div>
           <Link
             href="/contacto"
-            className="ticket-shadow-invert shrink-0 rounded-xl border-2 border-mustard bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="ticket-shadow-invert shrink-0 rounded-full bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-all duration-200 hover:-translate-y-1"
           >
             Horarios y ubicación
           </Link>

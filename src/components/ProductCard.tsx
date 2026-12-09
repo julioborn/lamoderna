@@ -9,7 +9,7 @@ export default function ProductCard({
   icono: string;
 }) {
   return (
-    <article className="ticket-shadow group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white transition-all duration-200 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-ink)]">
+    <article className="ticket-shadow group flex h-full flex-col overflow-hidden rounded-2xl bg-white transition-transform duration-300 ease-out hover:-translate-y-1.5">
       <div className="relative flex aspect-[4/3] shrink-0 items-center justify-center overflow-hidden bg-white">
         {producto.imagen ? (
           <Image
@@ -35,11 +35,11 @@ export default function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1 border-t-2 border-ink p-4">
-        <h3 className="font-accent text-lg font-semibold leading-tight text-ink">
+      <div className="flex flex-1 flex-col gap-1 border-t border-ink/10 p-4">
+        <h3 className="font-accent line-clamp-2 text-lg font-semibold leading-tight text-ink">
           {producto.nombre}
         </h3>
-        <p className="font-body text-sm text-ink-soft">
+        <p className="font-body line-clamp-2 text-sm text-ink-soft">
           {producto.descripcion}
         </p>
         {producto.precio && (
