@@ -53,8 +53,8 @@ export const categorias: Categoria[] = [
     ],
   },
   {
-    slug: "tortas-y-pasteleria",
-    nombre: "Tortas y pastelería",
+    slug: "tortas-y-dulces",
+    nombre: "Tortas y dulces",
     icono: "🍰",
     productos: [
       {

@@ -31,10 +31,10 @@ export default function Home() {
           <p className="font-tag text-xs font-semibold uppercase tracking-widest text-mustard">
             {negocio.rubro}
           </p>
-          <h1 className="font-display mx-auto mt-3 max-w-xl text-4xl leading-[1.05] text-paper-high sm:text-6xl">
+          <h1 className="font-display mx-auto mt-3 max-w-xl text-5xl font-bold leading-[1.05] text-paper-high sm:text-7xl">
             {negocio.nombre}
           </h1>
-          <p className="mt-3 font-tag text-sm font-semibold uppercase tracking-wide text-paper-high/80">
+          <p className="mt-3 font-tag text-[11px] font-semibold uppercase tracking-wide text-paper-high/70">
             {negocio.modalidadVenta}
           </p>
         </Reveal>
