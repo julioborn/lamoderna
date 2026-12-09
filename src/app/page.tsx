@@ -27,31 +27,16 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/10" />
 
-        <Reveal className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-24 sm:pb-20">
+        <Reveal className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-24 text-center sm:pb-20">
           <p className="font-tag text-xs font-semibold uppercase tracking-widest text-mustard">
             {negocio.rubro}
           </p>
-          <h1 className="font-display mt-3 max-w-xl text-4xl leading-[1.05] text-paper-high sm:text-6xl">
+          <h1 className="font-display mx-auto mt-3 max-w-xl text-4xl leading-[1.05] text-paper-high sm:text-6xl">
             {negocio.nombre} SRL
           </h1>
           <p className="mt-3 font-tag text-sm font-semibold uppercase tracking-wide text-paper-high/80">
             {negocio.modalidadVenta}
           </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Link
-              href="/catalogo"
-              className="ticket-shadow-sm rounded-full bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-all duration-200 hover:-translate-y-1"
-            >
-              Ver catálogo
-            </Link>
-            <Link
-              href="/contacto"
-              className="rounded-full border border-paper-high/40 px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-paper-high transition-all duration-200 hover:-translate-y-1 hover:border-paper-high/70"
-            >
-              Cómo llegar
-            </Link>
-          </div>
         </Reveal>
       </section>
 

@@ -3,7 +3,7 @@
 
 export const negocio = {
   nombre: "La Moderna",
-  rubro: "Panadería y pastelería",
+  rubro: "Panificadora",
   antiguedad: "Empresa familiar con más de 50 años en el rubro",
   modalidadVenta: "Venta mayorista y minorista",
 
