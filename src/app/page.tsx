@@ -34,19 +34,19 @@ export default function Home() {
             />
           </Reveal>
 
-          <div className="stamp mt-2 h-24 w-24 rotate-[-5deg] flex-col font-tag text-[10px] uppercase leading-tight tracking-wide text-oxblood">
-            <span>Desde</span>
-            <span className="font-bold">siempre</span>
-            <span className="my-0.5 text-oxblood/60">✦</span>
-            <span>Artesanal</span>
+          <div className="stamp mt-2 h-24 w-24 rotate-[-5deg] flex-col font-tag uppercase leading-tight tracking-wide text-oxblood">
+            <span className="text-[9px]">Más de</span>
+            <span className="text-xl font-bold leading-none">50</span>
+            <span className="text-[9px]">años</span>
+            <span className="my-0.5 text-[9px] text-oxblood/60">✦</span>
+            <span className="text-[9px]">Artesanal</span>
           </div>
 
-          <p className="font-accent max-w-lg text-2xl italic text-ink sm:text-3xl">
-            {negocio.tagline}
+          <p className="font-body text-lg font-semibold text-ink">
+            {negocio.rubro}
           </p>
-          <p className="max-w-xl font-body text-ink-soft">
-            Pan recién horneado, facturas de siempre y tortas a pedido.
-            Panadería de barrio, hecha a mano, todos los días del año.
+          <p className="font-tag text-sm font-semibold uppercase tracking-wide text-oxblood">
+            {negocio.modalidadVenta}
           </p>
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-5">
@@ -75,7 +75,7 @@ export default function Home() {
             Nuestra historia
           </p>
           <h2 className="font-display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
-            Más de un barrio nos conoce por el olor a pan caliente
+            {negocio.antiguedad}
           </h2>
           <p className="mt-4 font-body text-ink-soft">{negocio.historia}</p>
         </Reveal>

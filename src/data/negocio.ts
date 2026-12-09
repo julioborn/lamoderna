@@ -4,10 +4,12 @@
 export const negocio = {
   nombre: "La Moderna",
   rubro: "Panadería y pastelería",
-  tagline: "El aroma de siempre, todos los días",
+  antiguedad: "Empresa familiar con más de 50 años en el rubro",
+  modalidadVenta: "Venta mayorista y minorista",
 
-  direccion: "PENDIENTE: calle, altura, localidad",
-  mapsUrl: "", // PENDIENTE: link de Google Maps para el botón "Cómo llegar"
+  direccion: "4P67+8J Calchaquí, Santa Fe",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=4P67%2B8J+Calchaqu%C3%AD%2C+Santa+Fe",
 
   telefono: "PENDIENTE: 11 2345 6789",
   whatsappUrl: "", // PENDIENTE: https://wa.me/549XXXXXXXXXX
@@ -22,5 +24,5 @@ export const negocio = {
   ],
 
   historia:
-    "PENDIENTE: contanos desde cuándo abrió La Moderna, quién la fundó y qué la hace distinta — ese texto va acá y aparece en la portada.",
+    "Elaboramos pan, facturas, tortas y salados todos los días. Atendemos tanto al público como a comercios de la zona, con venta mayorista y minorista.",
 };
