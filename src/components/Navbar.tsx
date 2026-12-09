@@ -16,18 +16,15 @@ export default function Navbar() {
   return (
     <header className="rule-double-light sticky top-0 z-50 border-b-0 bg-paper-high">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/" onClick={() => setOpen(false)}>
           <Image
             src="/logo-lamoderna.png"
             alt="La Moderna"
-            width={56}
-            height={44}
-            className="h-11 w-auto"
+            width={160}
+            height={120}
+            className="h-14 w-auto sm:h-16"
             priority
           />
-          <span className="font-accent text-xl font-semibold tracking-wide text-ink">
-            La Moderna
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-8 font-tag text-xs font-semibold uppercase tracking-[0.1em] sm:flex">

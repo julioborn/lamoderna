@@ -1,21 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import ProductCard from "@/components/ProductCard";
+import ProductCarousel from "@/components/ProductCarousel";
 import Reveal from "@/components/motion/Reveal";
 import { negocio } from "@/data/negocio";
 import { categorias } from "@/data/productos";
 
-// Prioriza productos con foto real; completa con el primero de cada
-// categoría que todavía no tenga una.
-const conFoto = categorias.flatMap((categoria) =>
+// Solo mostramos productos que ya tienen foto real cargada.
+const destacados = categorias.flatMap((categoria) =>
   categoria.productos
     .filter((producto) => producto.imagen)
-    .map((producto) => ({ categoria, producto }))
+    .map((producto) => ({ categoria, producto, icono: categoria.icono }))
 );
-const sinFoto = categorias
-  .map((categoria) => ({ categoria, producto: categoria.productos[0] }))
-  .filter(({ producto }) => !producto.imagen);
-const destacados = [...conFoto, ...sinFoto].slice(0, 4);
 
 export default function Home() {
   return (
@@ -81,13 +76,14 @@ export default function Home() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative mx-auto flex aspect-[4/3] max-w-md rotate-1 items-center justify-center overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
-            <span className="text-6xl" aria-hidden>
-              🌾
-            </span>
-            <span className="font-tag absolute bottom-3 right-3 rounded-lg border border-ink/30 bg-paper-high px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
-              Foto de la panadería próximamente
-            </span>
+          <div className="relative mx-auto aspect-[1685/933] max-w-lg rotate-1 overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
+            <Image
+              src="/panaderia-interior.png"
+              alt="Mostrador de La Moderna"
+              fill
+              sizes="(min-width: 640px) 32rem, 100vw"
+              className="object-cover"
+            />
           </div>
         </Reveal>
       </section>
@@ -112,13 +108,9 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          <div className="mt-8 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {destacados.map(({ categoria, producto }, i) => (
-              <Reveal key={producto.nombre} delay={i * 0.08} className="h-full">
-                <ProductCard producto={producto} icono={categoria.icono} />
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.08} className="mt-8">
+            <ProductCarousel items={destacados} />
+          </Reveal>
         </div>
       </section>
 

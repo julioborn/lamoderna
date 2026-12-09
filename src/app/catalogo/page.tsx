@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   description: "Todo lo que horneamos en La Moderna: pan, facturas, tortas y salados.",
 };
 
+// Solo mostramos productos que ya tienen foto real cargada.
+const categoriasConFoto = categorias
+  .map((cat) => ({
+    ...cat,
+    productos: cat.productos.filter((producto) => producto.imagen),
+  }))
+  .filter((cat) => cat.productos.length > 0);
+
 export default function CatalogoPage() {
   return (
     <>
@@ -25,7 +33,7 @@ export default function CatalogoPage() {
           </p>
 
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            {categorias.map((cat) => (
+            {categoriasConFoto.map((cat) => (
               <a
                 key={cat.slug}
                 href={`#${cat.slug}`}
@@ -40,7 +48,7 @@ export default function CatalogoPage() {
       </section>
 
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-14">
-        {categorias.map((cat) => (
+        {categoriasConFoto.map((cat) => (
           <section key={cat.slug} id={cat.slug} className="scroll-mt-20">
             <Reveal>
               <h2 className="font-display text-2xl text-ink sm:text-3xl">
