@@ -57,8 +57,8 @@ export default function Home() {
 
       {/* Nuestra historia */}
       <section className="bg-grain relative overflow-hidden bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 sm:items-center sm:py-24">
-          <Reveal>
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+          <Reveal className="max-w-2xl">
             <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
               Nuestra historia
             </p>
@@ -67,19 +67,19 @@ export default function Home() {
             </h2>
             <p className="mt-4 font-body text-ink-soft">{negocio.historia}</p>
           </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl ticket-shadow">
-              <Image
-                src="/panaderia-fachada.png"
-                alt="Fachada de La Moderna"
-                fill
-                sizes="(min-width: 640px) 28rem, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
         </div>
+
+        <Reveal delay={0.1}>
+          <div className="relative h-[70vw] max-h-[520px] min-h-[320px] w-full sm:h-[440px]">
+            <Image
+              src="/panaderia-fachada.png"
+              alt="Fachada de La Moderna"
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
 
         <div className="rule-double" />
       </section>
