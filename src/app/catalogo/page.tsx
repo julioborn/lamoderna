@@ -6,7 +6,7 @@ import { categorias } from "@/data/productos";
 
 export const metadata: Metadata = {
   title: "Catálogo | La Moderna",
-  description: "Todo lo que horneamos en La Moderna: pan, facturas, tortas y salados.",
+  description: "Todo lo que horneamos en La Moderna: pan, facturas y salados.",
 };
 
 // Solo mostramos productos que ya tienen foto real cargada.

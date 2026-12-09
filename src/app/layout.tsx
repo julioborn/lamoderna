@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lamodernapanificadora.com.ar"),
   title: "La Moderna",
   description:
-    "La Moderna — panificadora de barrio. Pan, facturas, tortas y salados, todos los días.",
+    "La Moderna — panificadora. Pan, facturas y salados, todos los días.",
   openGraph: {
     title: "La Moderna",
     description:
-      "La Moderna — panificadora de barrio. Pan, facturas, tortas y salados, todos los días.",
+      "La Moderna — panificadora. Pan, facturas y salados, todos los días.",
     images: ["/icon.png"],
   },
 };
