@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ProductCarousel from "@/components/ProductCarousel";
 import Reveal from "@/components/motion/Reveal";
+import BlurReveal from "@/components/motion/BlurReveal";
 import { negocio } from "@/data/negocio";
 import { categorias } from "@/data/productos";
 
@@ -11,6 +12,19 @@ const destacados = categorias.flatMap((categoria) =>
     .filter((producto) => producto.imagen)
     .map((producto) => ({ categoria, producto, icono: categoria.icono }))
 );
+
+// ratio = ancho/alto real de cada foto, para que el muro tipo mampostería
+// reserve el espacio justo sin esperar a que la imagen cargue.
+const fotosInterior = [
+  { src: "/interior/proceso-amasado.jpg", alt: "Armando los bollos de pan", ratio: 3 / 4 },
+  { src: "/interior/pan-sliders-mano.jpg", alt: "Pan para hamburguesas recién hecho", ratio: 3 / 4 },
+  { src: "/interior/empaque-pedidos.jpg", alt: "Pedidos listos para repartir", ratio: 4 / 3 },
+  { src: "/interior/bollos-fila.jpg", alt: "Bollos de pan en fila, antes de hornear", ratio: 3 / 4 },
+  { src: "/interior/carro-bollos-queso.jpg", alt: "Carro con bandejas de pan con queso", ratio: 3 / 4 },
+  { src: "/interior/pan-queso-mano.jpg", alt: "Pan con queso recién horneado", ratio: 3 / 4 },
+  { src: "/interior/masa-pizza-bollos.jpg", alt: "Masa de pre pizza y bollos listos", ratio: 3 / 4 },
+  { src: "/interior/carro-pan-general.jpg", alt: "Carro con bandejas de pan", ratio: 0.92 },
+];
 
 export default function Home() {
   return (
@@ -92,6 +106,43 @@ export default function Home() {
           <Reveal delay={0.08} className="mt-8">
             <ProductCarousel items={destacados} />
           </Reveal>
+        </div>
+      </section>
+
+      {/* La panadería por dentro */}
+      <section className="bg-paper py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
+              Detrás del mostrador
+            </p>
+            <h2 className="font-display mt-3 text-3xl text-ink sm:text-4xl">
+              Así elaboramos cada día
+            </h2>
+          </Reveal>
+
+          <div className="mt-8 columns-2 gap-4 sm:columns-4 sm:gap-5">
+            {fotosInterior.map((foto, i) => (
+              <BlurReveal
+                key={foto.src}
+                delay={(i % 4) * 0.1}
+                className="mb-4 break-inside-avoid sm:mb-5"
+              >
+                <div
+                  className="relative w-full overflow-hidden rounded-2xl"
+                  style={{ aspectRatio: foto.ratio }}
+                >
+                  <Image
+                    src={foto.src}
+                    alt={foto.alt}
+                    fill
+                    sizes="(min-width: 640px) 25vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              </BlurReveal>
+            ))}
+          </div>
         </div>
       </section>
 
