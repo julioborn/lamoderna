@@ -40,14 +40,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-paper-high/15 px-5 py-4 font-tag text-xs text-paper-high/50">
-        <span>© {COPYRIGHT_YEAR} La Moderna SRL</span>
-        <div className="stamp h-12 w-12 shrink-0 rotate-[-6deg] flex-col text-[6px] font-semibold uppercase leading-tight tracking-wide text-paper-high/60">
-          <span>La Moderna</span>
-          <span className="text-paper-high/40">✦</span>
-          <span>Panadería</span>
-          <span>artesanal</span>
-        </div>
+      <div className="border-t border-paper-high/15 px-5 py-4 text-center font-tag text-xs text-paper-high/50">
+        © {COPYRIGHT_YEAR} La Moderna SRL
       </div>
     </footer>
   );

@@ -32,7 +32,7 @@ export default function Home() {
             {negocio.rubro}
           </p>
           <h1 className="font-display mx-auto mt-3 max-w-xl text-4xl leading-[1.05] text-paper-high sm:text-6xl">
-            {negocio.nombre} SRL
+            {negocio.nombre}
           </h1>
           <p className="mt-3 font-tag text-sm font-semibold uppercase tracking-wide text-paper-high/80">
             {negocio.modalidadVenta}
