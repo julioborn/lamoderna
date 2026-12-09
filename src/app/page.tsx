@@ -70,7 +70,7 @@ export default function Home() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="relative h-[70vw] max-h-[520px] min-h-[320px] w-full sm:h-auto sm:max-h-[860px] sm:min-h-0 sm:aspect-[4/3]">
+          <div className="relative h-[70vw] max-h-[520px] min-h-[320px] w-full sm:h-auto sm:max-h-[760px] sm:min-h-0 sm:aspect-[3/2]">
             <Image
               src="/panaderia-fachada.png"
               alt="Fachada de La Moderna"

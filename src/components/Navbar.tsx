@@ -1,12 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/catalogo", label: "Catálogo" },
-  { href: "/contacto", label: "Contacto" },
-];
-
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-paper-high">
@@ -24,19 +18,29 @@ export default function Navbar() {
       </div>
 
       <nav className="border-t border-ink/10 bg-white">
-        {/* grid de 3 columnas iguales: así el centro real queda siempre
-            bajo "Catálogo" (la del medio), sin importar el largo de cada
-            palabra, y coincide con el centro del logo de arriba */}
-        <div className="mx-auto grid max-w-xs grid-cols-3 items-center px-5 py-2 font-tag text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft sm:max-w-sm">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="border-b-2 border-transparent pb-0.5 text-center transition-colors hover:border-oxblood hover:text-oxblood"
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Columnas exteriores iguales (1fr) con cada palabra pegada al
+            costado que mira al centro: así el espacio hasta "Catálogo" es
+            idéntico de los dos lados, sea cual sea el largo de la palabra,
+            y "Catálogo" queda exacto bajo el logo. */}
+        <div className="mx-auto grid max-w-sm grid-cols-[1fr_auto_1fr] items-center gap-x-6 px-5 py-2 font-tag text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft">
+          <Link
+            href="/"
+            className="justify-self-end border-b-2 border-transparent pb-0.5 transition-colors hover:border-oxblood hover:text-oxblood"
+          >
+            Inicio
+          </Link>
+          <Link
+            href="/catalogo"
+            className="justify-self-center border-b-2 border-transparent pb-0.5 transition-colors hover:border-oxblood hover:text-oxblood"
+          >
+            Catálogo
+          </Link>
+          <Link
+            href="/contacto"
+            className="justify-self-start border-b-2 border-transparent pb-0.5 transition-colors hover:border-oxblood hover:text-oxblood"
+          >
+            Contacto
+          </Link>
         </div>
       </nav>
     </header>
