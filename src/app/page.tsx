@@ -101,7 +101,7 @@ export default function Home() {
         <Reveal className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-16 text-center text-paper-high sm:flex-row sm:justify-between sm:text-left">
           <div>
             <p className="font-accent text-2xl italic text-mustard">
-              ¿Cuándo te esperamos?
+              ¿Dónde nos encontramos?
             </p>
             <p className="mt-1 font-body text-paper-high/80">
               {negocio.direccion}

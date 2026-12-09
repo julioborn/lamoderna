@@ -10,6 +10,7 @@ export const negocio = {
   direccion: "Rivadavia 470, S3050 Calchaquí, Santa Fe",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Rivadavia%20470%2C%20S3050%20Calchaqu%C3%AD%2C%20Santa%20Fe",
+  coords: { lat: -29.8892044, lng: -60.2861853 },
 
   telefono: "+54 9 3483 40-0299",
   whatsappUrl: "https://wa.me/5493483400299",
@@ -25,5 +26,5 @@ export const negocio = {
   ],
 
   historia:
-    "Elaboramos pan, facturas, tortas y salados todos los días. Atendemos tanto al público como a comercios de la zona, con venta mayorista y minorista.",
+    "Elaboramos pan de todo tipo, facturas, entre otras cosas, todos los días. Atendemos tanto al público como a comercios de la zona, con venta mayorista y minorista.",
 };

@@ -10,16 +10,7 @@ export default function Footer() {
     <footer className="mt-auto bg-ink text-paper-high">
       <div className="rule-double-light" />
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[auto_1fr_1fr] sm:items-start">
-        <div className="flex justify-center sm:justify-start">
-          <div className="stamp h-28 w-28 shrink-0 rotate-[-6deg] flex-col font-tag text-[10px] font-semibold uppercase leading-tight tracking-wide text-paper-high/90">
-            <span>La Moderna</span>
-            <span className="my-1 text-paper-high/60">✦</span>
-            <span>Panadería</span>
-            <span>artesanal</span>
-          </div>
-        </div>
-
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-2">
         <div className="font-tag text-sm">
           <p className="text-xs font-semibold uppercase tracking-widest text-mustard">
             Horarios
@@ -49,8 +40,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-paper-high/15 px-5 py-4 text-center font-tag text-xs text-paper-high/50">
-        © {COPYRIGHT_YEAR} La Moderna SRL
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-paper-high/15 px-5 py-4 font-tag text-xs text-paper-high/50">
+        <span>© {COPYRIGHT_YEAR} La Moderna SRL</span>
+        <div className="stamp h-12 w-12 shrink-0 rotate-[-6deg] flex-col text-[6px] font-semibold uppercase leading-tight tracking-wide text-paper-high/60">
+          <span>La Moderna</span>
+          <span className="text-paper-high/40">✦</span>
+          <span>Panadería</span>
+          <span>artesanal</span>
+        </div>
       </div>
     </footer>
   );

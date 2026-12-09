@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/motion/Reveal";
+import MapaUbicacion from "@/components/MapaUbicacionLoader";
 import { negocio } from "@/data/negocio";
 
 export const metadata: Metadata = {
@@ -108,13 +109,8 @@ export default function ContactoPage() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative mx-auto flex aspect-[4/3] max-w-md -rotate-1 items-center justify-center overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
-            <span className="text-6xl" aria-hidden>
-              📍
-            </span>
-            <span className="font-tag absolute bottom-3 right-3 rounded-lg border border-ink/30 bg-paper-high px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
-              Mapa próximamente
-            </span>
+          <div className="relative mx-auto aspect-[4/3] max-w-md overflow-hidden rounded-2xl ticket-shadow">
+            <MapaUbicacion />
           </div>
         </Reveal>
       </div>
