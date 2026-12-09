@@ -7,6 +7,7 @@ export type Producto = {
   descripcion: string;
   precio?: string; // ej: "$3.200" — dejalo vacío si todavía no lo definiste
   imagen?: string; // ej: "/productos/pan-frances.jpg"
+  ajuste?: "cover" | "contain"; // "contain" para fotos de envases/packaging sobre fondo blanco, que no deben recortarse
 };
 
 export type Categoria = {
@@ -96,6 +97,55 @@ export const categorias: Categoria[] = [
       {
         nombre: "Tarta de jamón y queso",
         descripcion: "Por porción o entera, para llevar.",
+      },
+    ],
+  },
+  {
+    slug: "linea-envasada",
+    nombre: "Línea envasada",
+    icono: "📦",
+    productos: [
+      {
+        nombre: "Grissines",
+        descripcion: "Grisines clásicos, crocantes.",
+        imagen: "/productos/grissines.png",
+        ajuste: "contain",
+      },
+      {
+        nombre: "Galletitas malteadas sabor queso",
+        descripcion: "Galletitas saladas, doradas, sabor queso.",
+        imagen: "/productos/galletitas-malteadas-queso.png",
+        ajuste: "contain",
+      },
+      {
+        nombre: "Pan de sándwich",
+        descripcion: "Pan de miga blanco, en fetas, para sándwiches.",
+        imagen: "/productos/pan-sandwich.png",
+        ajuste: "contain",
+      },
+      {
+        nombre: "Pan de sándwich salvado",
+        descripcion: "Pan de sándwich integral, con salvado.",
+        imagen: "/productos/pan-sandwich-salvado.png",
+        ajuste: "contain",
+      },
+      {
+        nombre: "Pre pizza",
+        descripcion: "Bases de pre pizza, 2 unidades por paquete.",
+        imagen: "/productos/pre-pizza.png",
+        ajuste: "contain",
+      },
+      {
+        nombre: "Pan para hamburguesas (sliders)",
+        descripcion: "Pan con sésamo para hamburguesas chicas, 6 unidades.",
+        imagen: "/productos/sliders.png",
+        ajuste: "contain",
+      },
+      {
+        nombre: "Tablitas",
+        descripcion: "Tablitas crocantes tipo grisín, saborizadas.",
+        imagen: "/productos/tablitas.png",
+        ajuste: "contain",
       },
     ],
   },
