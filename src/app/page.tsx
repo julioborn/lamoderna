@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import ProductCarousel from "@/components/ProductCarousel";
+import InteriorSlideshow from "@/components/InteriorSlideshow";
 import Reveal from "@/components/motion/Reveal";
-import BlurReveal from "@/components/motion/BlurReveal";
 import { negocio } from "@/data/negocio";
 import { categorias } from "@/data/productos";
 
@@ -13,17 +13,15 @@ const destacados = categorias.flatMap((categoria) =>
     .map((producto) => ({ categoria, producto, icono: categoria.icono }))
 );
 
-// ratio = ancho/alto real de cada foto, para que el muro tipo mampostería
-// reserve el espacio justo sin esperar a que la imagen cargue.
 const fotosInterior = [
-  { src: "/interior/proceso-amasado.jpg", alt: "Armando los bollos de pan", ratio: 3 / 4 },
-  { src: "/interior/pan-sliders-mano.jpg", alt: "Pan para hamburguesas recién hecho", ratio: 3 / 4 },
-  { src: "/interior/empaque-pedidos.jpg", alt: "Pedidos listos para repartir", ratio: 4 / 3 },
-  { src: "/interior/bollos-fila.jpg", alt: "Bollos de pan en fila, antes de hornear", ratio: 3 / 4 },
-  { src: "/interior/carro-bollos-queso.jpg", alt: "Carro con bandejas de pan con queso", ratio: 3 / 4 },
-  { src: "/interior/pan-queso-mano.jpg", alt: "Pan con queso recién horneado", ratio: 3 / 4 },
-  { src: "/interior/masa-pizza-bollos.jpg", alt: "Masa de pre pizza y bollos listos", ratio: 3 / 4 },
-  { src: "/interior/carro-pan-general.jpg", alt: "Carro con bandejas de pan", ratio: 0.92 },
+  { src: "/interior/proceso-amasado.jpg", alt: "Armando los bollos de pan" },
+  { src: "/interior/pan-sliders-mano.jpg", alt: "Pan para hamburguesas recién hecho" },
+  { src: "/interior/empaque-pedidos.jpg", alt: "Pedidos listos para repartir" },
+  { src: "/interior/bollos-fila.jpg", alt: "Bollos de pan en fila, antes de hornear" },
+  { src: "/interior/carro-bollos-queso.jpg", alt: "Carro con bandejas de pan con queso" },
+  { src: "/interior/pan-queso-mano.jpg", alt: "Pan con queso recién horneado" },
+  { src: "/interior/masa-pizza-bollos.jpg", alt: "Masa de pre pizza y bollos listos" },
+  { src: "/interior/carro-pan-general.jpg", alt: "Carro con bandejas de pan" },
 ];
 
 export default function Home() {
@@ -121,28 +119,9 @@ export default function Home() {
             </h2>
           </Reveal>
 
-          <div className="mt-8 columns-2 gap-4 sm:columns-4 sm:gap-5">
-            {fotosInterior.map((foto, i) => (
-              <BlurReveal
-                key={foto.src}
-                delay={(i % 4) * 0.1}
-                className="mb-4 break-inside-avoid sm:mb-5"
-              >
-                <div
-                  className="relative w-full overflow-hidden rounded-2xl"
-                  style={{ aspectRatio: foto.ratio }}
-                >
-                  <Image
-                    src={foto.src}
-                    alt={foto.alt}
-                    fill
-                    sizes="(min-width: 640px) 25vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              </BlurReveal>
-            ))}
-          </div>
+          <Reveal delay={0.1} className="mt-8">
+            <InteriorSlideshow items={fotosInterior} />
+          </Reveal>
         </div>
       </section>
 
