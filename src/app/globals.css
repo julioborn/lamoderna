@@ -123,6 +123,28 @@ body {
   display: none;
 }
 
+/* Paneo lento de la foto del hero en mobile, donde el recorte es horizontal
+   y se pierde la mayor parte del mostrador. Va de punta a punta y vuelve. */
+@keyframes hero-pan {
+  0%,
+  10% {
+    object-position: 0% 50%;
+  }
+  50% {
+    object-position: 100% 50%;
+  }
+  90%,
+  100% {
+    object-position: 0% 50%;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-pan {
+    animation: hero-pan 16s ease-in-out infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;

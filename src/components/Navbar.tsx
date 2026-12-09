@@ -15,7 +15,7 @@ export default function Navbar() {
           <Image
             src="/logo-lamoderna.png"
             alt="La Moderna"
-            width={200}
+            width={205}
             height={150}
             className="h-16 w-auto sm:h-20"
             priority

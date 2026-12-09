@@ -23,7 +23,7 @@ export default function Home() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-left sm:object-bottom"
+          className="hero-pan object-cover object-left sm:object-bottom"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/10" />
 
