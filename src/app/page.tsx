@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       {/* Hero: foto a pantalla completa */}
-      <section className="relative isolate flex min-h-[520px] items-end overflow-hidden sm:min-h-[620px]">
+      <section className="relative isolate flex min-h-[520px] items-start overflow-hidden sm:min-h-[620px]">
         <Image
           src="/panaderia-interior.png"
           alt="Mostrador de La Moderna"
@@ -25,7 +25,7 @@ export default function Home() {
           sizes="100vw"
           className="hero-pan object-cover object-left sm:object-bottom"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/35 to-ink/10" />
 
         <Reveal className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-24 text-center sm:pb-20">
           <p className="font-tag text-xs font-semibold uppercase tracking-widest text-mustard">

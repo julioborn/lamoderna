@@ -125,27 +125,29 @@ body {
 
 /* Paneo lento de la foto del hero en mobile, donde el recorte es horizontal
    y se pierde la mayor parte del mostrador. Va de punta a punta y vuelve.
-   Animamos `transform` (no `object-position`): en iOS Safari una animación
-   de object-position puede quedar pausada hasta que el navegador fuerza un
-   repintado por scroll/touch; transform siempre corre por GPU desde el
-   primer frame. */
+   Tiene que animar `object-position`: `transform` sólo mueve el recorte que
+   `object-fit: cover` ya calculó, así que nunca llega a mostrar el otro
+   extremo real de la foto. El `will-change` fuerza a Safari/iOS a tratarlo
+   como una capa propia para que arranque solo, sin necesitar scroll/touch. */
 @keyframes hero-pan {
   0%,
   10% {
-    transform: scale(1.18) translateX(-8%);
+    object-position: 0% 50%;
   }
   50% {
-    transform: scale(1.18) translateX(8%);
+    object-position: 100% 50%;
   }
   90%,
   100% {
-    transform: scale(1.18) translateX(-8%);
+    object-position: 0% 50%;
   }
 }
 
 @media (max-width: 639px) {
   .hero-pan {
     animation: hero-pan 18s ease-in-out infinite;
+    will-change: object-position;
+    transform: translateZ(0);
   }
 }
 
