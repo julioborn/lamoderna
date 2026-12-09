@@ -23,13 +23,13 @@ export default function Navbar() {
         </Link>
       </div>
 
-      <nav className="bg-ink">
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-8 px-5 py-2 font-tag text-xs font-semibold uppercase tracking-[0.15em] text-paper-high">
+      <nav className="border-t border-ink/10 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-8 px-5 py-2 font-tag text-xs font-semibold uppercase tracking-[0.15em] text-ink-soft">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-mustard hover:text-mustard"
+              className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-oxblood hover:text-oxblood"
             >
               {link.label}
             </Link>

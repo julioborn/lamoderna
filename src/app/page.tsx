@@ -15,69 +15,61 @@ const destacados = categorias.flatMap((categoria) =>
 export default function Home() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero + historia, unificados */}
       <section className="bg-grain relative overflow-hidden bg-paper">
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-20 text-center sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 sm:items-center sm:py-24">
           <Reveal>
-            <Image
-              src="/logo-lamoderna.png"
-              alt="La Moderna SRL"
-              width={420}
-              height={330}
-              priority
-              className="w-60 sm:w-72"
-            />
+            <h1 className="font-display text-4xl text-ink sm:text-5xl">
+              {negocio.nombre} SRL
+            </h1>
+            <p className="mt-3 font-body text-lg font-semibold text-ink">
+              {negocio.rubro}
+            </p>
+            <p className="mt-1 font-tag text-sm font-semibold uppercase tracking-wide text-oxblood">
+              {negocio.modalidadVenta}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <Link
+                href="/catalogo"
+                className="ticket-shadow-sm rounded-xl border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+              >
+                Ver catálogo
+              </Link>
+              <Link
+                href="/contacto"
+                className="ticket-shadow-sm rounded-xl border-2 border-ink bg-paper-high px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+              >
+                Cómo llegar
+              </Link>
+            </div>
+
+            <div className="mt-10 border-t border-ink/10 pt-8">
+              <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
+                Nuestra historia
+              </p>
+              <h2 className="font-display mt-3 text-2xl leading-tight text-ink sm:text-3xl">
+                {negocio.antiguedad}
+              </h2>
+              <p className="mt-3 font-body text-ink-soft">{negocio.historia}</p>
+            </div>
           </Reveal>
 
-          <p className="mt-2 font-body text-lg font-semibold text-ink">
-            {negocio.rubro}
-          </p>
-          <p className="font-tag text-sm font-semibold uppercase tracking-wide text-oxblood">
-            {negocio.modalidadVenta}
-          </p>
-
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-5">
-            <Link
-              href="/catalogo"
-              className="ticket-shadow-sm rounded-xl border-2 border-ink bg-mustard px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
-            >
-              Ver catálogo
-            </Link>
-            <Link
-              href="/contacto"
-              className="ticket-shadow-sm rounded-xl border-2 border-ink bg-paper-high px-6 py-3 font-tag text-xs font-semibold uppercase tracking-widest text-oxblood transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
-            >
-              Cómo llegar
-            </Link>
-          </div>
+          <Reveal delay={0.1}>
+            <div className="relative mx-auto aspect-square max-w-md rotate-1 overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
+              <Image
+                src="/panaderia-fachada.png"
+                alt="Fachada de La Moderna"
+                fill
+                priority
+                sizes="(min-width: 640px) 28rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </div>
 
         <div className="rule-double" />
-      </section>
-
-      {/* Historia */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 sm:items-center sm:py-24">
-        <Reveal>
-          <p className="font-tag text-xs font-semibold uppercase tracking-widest text-oxblood">
-            Nuestra historia
-          </p>
-          <h2 className="font-display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
-            {negocio.antiguedad}
-          </h2>
-          <p className="mt-4 font-body text-ink-soft">{negocio.historia}</p>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="relative mx-auto aspect-square max-w-md rotate-1 overflow-hidden rounded-2xl border-[10px] border-paper-high bg-paper-deep ticket-shadow">
-            <Image
-              src="/panaderia-fachada.png"
-              alt="Fachada de La Moderna"
-              fill
-              sizes="(min-width: 640px) 28rem, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
       </section>
 
       {/* Nuestros productos */}
