@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 
-const AUTO_ADVANCE_MS = 1800;
+const AUTO_ADVANCE_MS = 3000;
 const RESUME_DELAY_MS = 5000;
 
 function ArrowButton({
@@ -19,7 +19,9 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       aria-label={direction === "left" ? "Foto anterior" : "Foto siguiente"}
-      className="ticket-shadow-sm flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/10 bg-white text-ink transition-all duration-200 hover:-translate-y-0.5"
+      className={`absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper-high/90 text-ink shadow-md backdrop-blur-sm transition-transform duration-200 hover:scale-105 ${
+        direction === "left" ? "left-3 sm:left-5" : "right-3 sm:right-5"
+      }`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -76,40 +78,37 @@ export default function InteriorSlideshow({
   };
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex w-full items-center gap-3 sm:gap-5">
+    <div className="flex flex-col gap-4">
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className="relative h-[90vw] max-h-[520px] min-h-[320px] w-full overflow-hidden sm:h-auto sm:max-h-[700px] sm:min-h-0 sm:aspect-[16/9]"
+      >
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, filter: "blur(16px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(16px)" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={items[index].src}
+              alt={items[index].alt}
+              fill
+              sizes="100vw"
+              className="object-cover object-[center_80%]"
+              priority={index === 0}
+            />
+          </motion.div>
+        </AnimatePresence>
+
         <ArrowButton direction="left" onClick={() => goTo(index - 1, true)} />
-
-        <div
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
-          className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl ticket-shadow sm:max-w-md"
-        >
-          <AnimatePresence mode="sync">
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, filter: "blur(16px)" }}
-              animate={{ opacity: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, filter: "blur(16px)" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={items[index].src}
-                alt={items[index].alt}
-                fill
-                sizes="(min-width: 640px) 28rem, 90vw"
-                className="object-cover"
-                priority={index === 0}
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
         <ArrowButton direction="right" onClick={() => goTo(index + 1, true)} />
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex justify-center gap-2 px-5">
         {items.map((item, i) => (
           <button
             key={item.src}

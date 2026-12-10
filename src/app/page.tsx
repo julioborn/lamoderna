@@ -118,11 +118,11 @@ export default function Home() {
               Así elaboramos cada día
             </h2>
           </Reveal>
-
-          <Reveal delay={0.1} className="mt-8">
-            <InteriorSlideshow items={fotosInterior} />
-          </Reveal>
         </div>
+
+        <Reveal delay={0.1} className="mt-8">
+          <InteriorSlideshow items={fotosInterior} />
+        </Reveal>
       </section>
 
       {/* Horarios / ubicación */}
