@@ -40,7 +40,7 @@ export default function ProductCard({
           producto.descripcion ? "" : "items-center justify-center text-center"
         }`}
       >
-        <h3 className="font-accent line-clamp-2 text-lg font-semibold leading-tight text-ink">
+        <h3 className="font-accent text-lg font-semibold leading-tight text-ink">
           {producto.nombre}
         </h3>
         {producto.descripcion && (

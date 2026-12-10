@@ -101,7 +101,7 @@ export const categorias: Categoria[] = [
         ajuste: "contain",
       },
       {
-        nombre: "Galletitas malteadas sabor queso",
+        nombre: "Galletitas con queso",
         imagen: "/productos/galletitas-malteadas-queso.png",
         ajuste: "contain",
       },
@@ -121,7 +121,7 @@ export const categorias: Categoria[] = [
         ajuste: "contain",
       },
       {
-        nombre: "Pan para hamburguesas (sliders)",
+        nombre: "Sliders",
         imagen: "/productos/sliders.png",
         ajuste: "contain",
       },

@@ -20,8 +20,8 @@ export const negocio = {
   facebook: "", // PENDIENTE
 
   horarios: [
-    { dia: "Lunes a viernes", horario: "04:15–08:15 y 07:15–12:15" },
-    { dia: "Sábados", horario: "04:30–08:00 y 07:15–12:15" },
+    { dia: "Lunes a viernes", horario: "07:15–12:15 y 16:15–20:15" },
+    { dia: "Sábados", horario: "07:15–12:15 y 16:30–20:00" },
     { dia: "Domingos", horario: "Cerrado" },
   ],
 
