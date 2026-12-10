@@ -11,7 +11,7 @@ export default function Navbar() {
             alt="La Moderna"
             width={205}
             height={150}
-            className="h-16 w-auto sm:h-20"
+            className="h-20 w-auto sm:h-24"
             priority
           />
         </Link>
