@@ -4,43 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 
-const AUTO_ADVANCE_MS = 2500;
+const AUTO_ADVANCE_MS = 3000;
 const RESUME_DELAY_MS = 5000;
-
-function ArrowButton({
-  direction,
-  onClick,
-}: {
-  direction: "left" | "right";
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={direction === "left" ? "Foto anterior" : "Foto siguiente"}
-      className={`absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper-high/90 text-ink shadow-md backdrop-blur-sm transition-transform duration-200 hover:scale-105 ${
-        direction === "left" ? "left-3 sm:left-5" : "right-3 sm:right-5"
-      }`}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-4 w-4"
-      >
-        {direction === "left" ? (
-          <polyline points="15 18 9 12 15 6" />
-        ) : (
-          <polyline points="9 18 15 12 9 6" />
-        )}
-      </svg>
-    </button>
-  );
-}
 
 export default function InteriorSlideshow({
   items,
@@ -87,10 +52,10 @@ export default function InteriorSlideshow({
         <AnimatePresence mode="sync">
           <motion.div
             key={index}
-            initial={{ opacity: 0, filter: "blur(16px)" }}
+            initial={{ opacity: 0, filter: "blur(8px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, filter: "blur(16px)" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, filter: "blur(8px)" }}
+            transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
             <Image
@@ -103,9 +68,6 @@ export default function InteriorSlideshow({
             />
           </motion.div>
         </AnimatePresence>
-
-        <ArrowButton direction="left" onClick={() => goTo(index - 1, true)} />
-        <ArrowButton direction="right" onClick={() => goTo(index + 1, true)} />
       </div>
 
       <div className="flex justify-center gap-2 px-5">
