@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 
-const AUTO_ADVANCE_MS = 3000;
+const AUTO_ADVANCE_MS = 2500;
 const RESUME_DELAY_MS = 5000;
 
 function ArrowButton({
